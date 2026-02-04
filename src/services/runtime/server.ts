@@ -3,10 +3,10 @@ import { Database, Drizzle } from "../database"
 import { Post } from "../post"
 import { CookiesServer } from "../cookies/server"
 
-export const MainServer = Layer.mergeAll(
+export const ServerLive = Layer.mergeAll(
   Layer.provide(Drizzle.Default, Database.Default),
   CookiesServer,
   Post.Default,
 )
 
-export const ServerRuntime = ManagedRuntime.make(MainServer)
+export const ServerRuntime = ManagedRuntime.make(ServerLive)

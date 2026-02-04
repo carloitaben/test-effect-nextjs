@@ -1,6 +1,6 @@
 import { NodeSdkLive } from "@/services/otel"
 import { Post } from "@/services/post"
-import { MainServer } from "@/services/runtime/server"
+import { ServerLive } from "@/services/runtime/server"
 import { Effect, Logger, LogLevel } from "effect"
 import { Suspense } from "react"
 
@@ -25,7 +25,7 @@ export default async function Page() {
     program.pipe(
       Effect.withSpan("Scopes page"),
       Logger.withMinimumLogLevel(LogLevel.Debug),
-      Effect.provide(MainServer),
+      Effect.provide(ServerLive),
       Effect.provide(NodeSdkLive),
     ),
   )

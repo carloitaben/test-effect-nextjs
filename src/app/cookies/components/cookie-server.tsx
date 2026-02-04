@@ -10,14 +10,14 @@ export default async function CookieServer() {
       const cookies = yield* Cookies
       yield* Effect.sleep(2000)
       return yield* cookies.has("cookie")
-    })
+    }),
   )
 
   return (
     <>
       <Suspense fallback={"..."}>
         {result.then((result) =>
-          result ? "has cookie" : "doesnt have cookie"
+          result ? "has cookie" : "doesnt have cookie",
         )}
       </Suspense>
       <form action={serverAction}>

@@ -1,6 +1,5 @@
 import { Data, ParseResult } from "effect"
 import { type NonEmptyReadonlyArray } from "effect/Array"
-import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Schema from "effect/Schema"
 import { User } from "./user"

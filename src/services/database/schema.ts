@@ -1,5 +1,5 @@
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core"
-import { Role } from "./policy"
+import { Role } from "../policy"
 
 export const user = sqliteTable("user", {
   id: integer().primaryKey({ autoIncrement: true }),
